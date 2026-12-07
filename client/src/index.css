@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Custom sleek scrollbar */
+:root {
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(220, 38, 38, 0.45) #f4f4f5;
+}
+
+html.dark {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 68, 68, 0.7) #18181b;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #18181b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 38, 38, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.75);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.7);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.95);
+}
